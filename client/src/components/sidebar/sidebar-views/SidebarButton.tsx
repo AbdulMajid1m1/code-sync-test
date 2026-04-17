@@ -26,7 +26,7 @@ const ViewButton = ({ viewName, icon }: ViewButtonProps) => {
     }
 
     return (
-        <div className="relative flex flex-col items-center">
+        <div className="relative flex shrink-0 flex-col items-center">
             <button
                 onClick={() => handleViewClick(viewName)}
                 onMouseEnter={() => setShowTooltip(true)} // Show tooltip again on hover

@@ -13,6 +13,8 @@ interface User {
 	socketId: string
 	selectionStart?: number
 	selectionEnd?: number
+	// First user to join a room is promoted to admin; only admins may broadcast.
+	isAdmin?: boolean
 }
 
 export { USER_CONNECTION_STATUS, User }

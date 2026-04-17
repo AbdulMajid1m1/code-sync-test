@@ -27,6 +27,10 @@ enum SocketEvent {
 	REQUEST_DRAWING = "request-drawing",
 	SYNC_DRAWING = "sync-drawing",
 	DRAWING_UPDATE = "drawing-update",
+	// Admin broadcast: sent by admin client, server validates & re-emits to room
+	BROADCAST_MESSAGE = "broadcast-message",
+	RECEIVE_BROADCAST = "receive-broadcast",
+	BROADCAST_REJECTED = "broadcast-rejected",
 }
 
 interface SocketContext {

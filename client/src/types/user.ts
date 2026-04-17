@@ -6,6 +6,8 @@ enum USER_CONNECTION_STATUS {
 interface User {
     username: string
     roomId: string
+    // Admin flag returned by server on JOIN_ACCEPTED; drives admin-only UI.
+    isAdmin?: boolean
 }
 
 interface RemoteUser extends User {

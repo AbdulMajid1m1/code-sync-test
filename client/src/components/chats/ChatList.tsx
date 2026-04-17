@@ -1,6 +1,7 @@
 import { useAppContext } from "@/context/AppContext"
 import { useChatRoom } from "@/context/ChatContext"
 import { SyntheticEvent, useEffect, useRef } from "react"
+import { IoMegaphoneOutline } from "react-icons/io5"
 
 function ChatList() {
     const {
@@ -41,9 +42,35 @@ function ChatList() {
         >
             {/* Chat messages */}
             {messages.map((message, index) => {
+                // Broadcasts render as a centred, full-width system
+                // banner so they read like an announcement rather than
+                // a 1-to-1 chat bubble.
+                if (message.isBroadcast) {
+                    return (
+                        <div
+                            key={message.id || index}
+                            className="my-2 w-full rounded-md border border-primary/40 bg-primary/10 px-3 py-2 text-center"
+                        >
+                            <div className="mb-1 flex items-center justify-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-primary">
+                                <IoMegaphoneOutline size={14} />
+                                <span>
+                                    Broadcast from {message.username}
+                                </span>
+                                <span className="font-normal text-white/60">
+                                    · {message.timestamp}
+                                </span>
+                            </div>
+                            <p className="break-words font-bold text-white">
+                                {message.message}
+                            </p>
+                        </div>
+                    )
+                }
+
+                // Standard chat bubble
                 return (
                     <div
-                        key={index}
+                        key={message.id || index}
                         className={
                             "mb-2 w-[80%] self-end break-words rounded-md bg-dark px-3 py-2" +
                             (message.username === currentUser.username
